@@ -1,0 +1,400 @@
+From 2c20bd782f2958ad78958a48aef5c02713cd12da Mon Sep 17 00:00:00 2001
+From: AffectedArc07 <25063394+AffectedArc07@users.noreply.github.com>
+Date: Tue, 30 Dec 2025 20:32:25 +0000
+Subject: [PATCH] Paradise Nanomap Changes
+
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 249ccba..622b4b6 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2,6 +2,12 @@
+ # It is not intended for manual editing.
+ version = 4
+ 
++[[package]]
++name = "adler"
++version = "1.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f26201604c87b1e01bd3d98f8d5d9a8fcbb815e8cedb41ffccbeb4bf593a35fe"
++
+ [[package]]
+ name = "adler2"
+ version = "2.0.1"
+@@ -204,6 +210,12 @@ dependencies = [
+  "syn 2.0.106",
+ ]
+ 
++[[package]]
++name = "byteorder"
++version = "1.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++
+ [[package]]
+ name = "bytes"
+ version = "1.10.1"
+@@ -374,6 +386,16 @@ dependencies = [
+  "serde_json",
+ ]
+ 
++[[package]]
++name = "deflate"
++version = "0.8.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "73770f8e1fe7d64df17ca66ad28994a0a623ea497fa69486e14984e715c5d174"
++dependencies = [
++ "adler32",
++ "byteorder",
++]
++
+ [[package]]
+ name = "derivative"
+ version = "2.2.0"
+@@ -466,11 +488,12 @@ dependencies = [
+  "foldhash",
+  "gfx_core",
+  "gif",
++ "image",
+  "indexmap",
+  "inflate",
+  "lodepng",
+  "ndarray",
+- "png",
++ "png 0.17.16",
+  "rand",
+  "walkdir",
+ ]
+@@ -563,7 +586,7 @@ checksum = "4a3d7db9596fecd151c5f638c0ee5d5bd487b6e0ea232e5dc96d5250f6f94b1d"
+ dependencies = [
+  "crc32fast",
+  "libz-rs-sys",
+- "miniz_oxide",
++ "miniz_oxide 0.8.9",
+ ]
+ 
+ [[package]]
+@@ -912,6 +935,25 @@ dependencies = [
+  "icu_properties",
+ ]
+ 
++[[package]]
++name = "image"
++version = "0.23.14"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "24ffcb7e7244a9bf19d35bf2883b9c080c4ced3c07a9895572178cdb8f13f6a1"
++dependencies = [
++ "bytemuck",
++ "byteorder",
++ "color_quant",
++ "gif",
++ "jpeg-decoder",
++ "num-iter",
++ "num-rational",
++ "num-traits",
++ "png 0.16.8",
++ "scoped_threadpool",
++ "tiff",
++]
++
+ [[package]]
+ name = "indexmap"
+ version = "2.11.0"
+@@ -966,6 +1008,15 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "jpeg-decoder"
++version = "0.1.22"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "229d53d58899083193af11e15917b5640cd40b29ff475a1fe4ef725deb02d0f2"
++dependencies = [
++ "rayon",
++]
++
+ [[package]]
+ name = "js-sys"
+ version = "0.3.77"
+@@ -1111,6 +1162,25 @@ version = "2.7.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32a282da65faaf38286cf3be983213fcf1d2e2a58700e808f83f4ea9a4804bc0"
+ 
++[[package]]
++name = "miniz_oxide"
++version = "0.3.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "791daaae1ed6889560f8c4359194f56648355540573244a5448a83ba1ecc7435"
++dependencies = [
++ "adler32",
++]
++
++[[package]]
++name = "miniz_oxide"
++version = "0.4.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a92518e98c078586bc6c934028adcca4c92a53d6a958196de835170a01d84e4b"
++dependencies = [
++ "adler",
++ "autocfg",
++]
++
+ [[package]]
+ name = "miniz_oxide"
+ version = "0.8.9"
+@@ -1152,6 +1222,28 @@ dependencies = [
+  "num-traits",
+ ]
+ 
++[[package]]
++name = "num-iter"
++version = "0.1.45"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1429034a0490724d0075ebb2bc9e875d6503c3cf69e235a8941aa757d83ef5bf"
++dependencies = [
++ "autocfg",
++ "num-integer",
++ "num-traits",
++]
++
++[[package]]
++name = "num-rational"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "12ac428b1cb17fce6f731001d307d351ec70a6d202fc2e60f7d4c5e42d8f4f07"
++dependencies = [
++ "autocfg",
++ "num-integer",
++ "num-traits",
++]
++
+ [[package]]
+ name = "num-traits"
+ version = "0.2.19"
+@@ -1248,6 +1340,18 @@ version = "0.3.32"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
+ 
++[[package]]
++name = "png"
++version = "0.16.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3c3287920cb847dee3de33d301c463fba14dda99db24214ddf93f83d3021f4c6"
++dependencies = [
++ "bitflags 1.3.2",
++ "crc32fast",
++ "deflate",
++ "miniz_oxide 0.3.7",
++]
++
+ [[package]]
+ name = "png"
+ version = "0.17.16"
+@@ -1258,7 +1362,7 @@ dependencies = [
+  "crc32fast",
+  "fdeflate",
+  "flate2",
+- "miniz_oxide",
++ "miniz_oxide 0.8.9",
+ ]
+ 
+ [[package]]
+@@ -1549,6 +1653,12 @@ dependencies = [
+  "winapi-util",
+ ]
+ 
++[[package]]
++name = "scoped_threadpool"
++version = "0.1.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1d51f5df5af43ab3f1360b429fa5e0152ac5ce8c0bd6485cae490332e96846a8"
++
+ [[package]]
+ name = "serde"
+ version = "1.0.219"
+@@ -1705,6 +1815,17 @@ dependencies = [
+  "winapi-util",
+ ]
+ 
++[[package]]
++name = "tiff"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9a53f4706d65497df0c4349241deddf35f84cee19c87ed86ea8ca590f4464437"
++dependencies = [
++ "jpeg-decoder",
++ "miniz_oxide 0.4.4",
++ "weezl",
++]
++
+ [[package]]
+ name = "tinystr"
+ version = "0.8.1"
+diff --git a/crates/dmm-tools-cli/src/main.rs b/crates/dmm-tools-cli/src/main.rs
+index 1bed638..4856a96 100644
+--- a/crates/dmm-tools-cli/src/main.rs
++++ b/crates/dmm-tools-cli/src/main.rs
+@@ -155,6 +155,14 @@ enum Command {
+         #[arg(long = "optipng")]
+         optipng: bool,
+ 
++        /// Target width. Anything below 1 gets ignored.
++        #[arg(long="width", default_value="0")]
++        width: u32,
++
++        /// Target height. Anything below 1 gets ignored.
++        #[arg(long="height", default_value="0")]
++        height: u32,
++
+         /// The list of maps to process.
+         files: Vec<String>,
+     },
+@@ -218,7 +226,7 @@ fn run(opt: &Opt, command: &Command, context: &mut Context) {
+         // --------------------------------------------------------------------
+         Command::Minimap {
+             ref output, min, max, ref enable, ref disable, ref files,
+-            pngcrush, optipng,
++            pngcrush, optipng, width, height
+         } => {
+             context.objtree(opt);
+             if context
+@@ -290,7 +298,7 @@ fn run(opt: &Opt, command: &Command, context: &mut Context) {
+                         errors: &errors,
+                         bump: &bump,
+                     };
+-                    let image = minimap::generate(minimap_context, icon_cache).unwrap();
++                    let mut image = minimap::generate(minimap_context, icon_cache).unwrap();
+                     if let Err(e) = std::fs::create_dir_all(output) {
+                         eprintln!("Failed to create output directory {output}:\n{e}");
+                         exit_status.fetch_add(1, Ordering::Relaxed);
+@@ -302,6 +310,23 @@ fn run(opt: &Opt, command: &Command, context: &mut Context) {
+                         path.file_stem().unwrap().to_string_lossy(),
+                         1 + z
+                     );
++
++                    if width > 0 || height > 0 {
++                        let target_width = if width > 0 { width } else { image.width };
++                        let target_height = if height > 0 { height } else { image.height };
++                        if target_width != image.width || target_height != image.height {
++                            println!("{}resizing {} to {}x{}", prefix, outfile, target_width, target_height);
++                            image = match image.resize(target_width, target_height) {
++                                Ok(v) => v,
++                                Err(e) => {
++                                    eprintln!("Failed to resize: {}", e);
++                                    exit_status.fetch_add(1, Ordering::Relaxed);
++                                    return;
++                                },
++                            };
++                        }
++                    }
++
+                     println!("{prefix}saving {outfile}");
+                     image.to_file(outfile.as_ref()).unwrap();
+                     if pngcrush {
+diff --git a/crates/dmm-tools/Cargo.toml b/crates/dmm-tools/Cargo.toml
+index 695fb59..67ed3c8 100644
+--- a/crates/dmm-tools/Cargo.toml
++++ b/crates/dmm-tools/Cargo.toml
+@@ -13,6 +13,7 @@ lodepng = "3.10.7"
+ indexmap = "2.6.0"
+ foldhash = "0.2.0"
+ either = "1.13.0"
++image = "0.23.8"
+ 
+ [dependencies.bytemuck]
+ version = "1.19.0"
+diff --git a/crates/dmm-tools/src/dmi.rs b/crates/dmm-tools/src/dmi.rs
+index 1a30909..99c5af4 100644
+--- a/crates/dmm-tools/src/dmi.rs
++++ b/crates/dmm-tools/src/dmi.rs
+@@ -7,7 +7,7 @@ use std::io;
+ use std::path::Path;
+ 
+ use lodepng::{self, ColorType, Decoder, RGBA};
+-use ndarray::Array2;
++use ndarray::{Array2, Array3};
+ 
+ pub use dm::dmi::*;
+ use std::ops::{Index, IndexMut};
+@@ -200,6 +200,41 @@ impl Image {
+         Ok(vector)
+     }
+ 
++    fn unpack_data(&self) -> Vec<u8> {
++        let cast_input = bytemuck::cast_slice(self.data.as_slice().unwrap());
++        let mut arr = Array3::default((self.width as usize, self.height as usize, 4));
++        arr.as_slice_mut().unwrap().copy_from_slice(cast_input);
++        arr.as_slice().unwrap().to_vec()
++    }
++
++    pub fn resize(self, width: u32, height: u32) -> io::Result<Image> {
++        use image::{ImageBuffer, DynamicImage};
++
++        let old_img = DynamicImage::ImageRgba8(
++            ImageBuffer::from_raw(
++                self.width,
++                self.height,
++                self.unpack_data()
++            ).unwrap()
++        );
++
++        let new_img = old_img.thumbnail_exact(width, height);
++        let new_img_raw = new_img.into_rgba8().into_raw(); // This exists to stop warnings about dropped borrows
++
++        Ok(
++            Image {
++                width,
++                height,
++                data: {
++                    let cast_input = bytemuck::cast_slice(new_img_raw.as_slice());
++                    let mut arr = Array2::default((width as usize, height as usize));
++                    arr.as_slice_mut().unwrap().copy_from_slice(cast_input);
++                    arr
++                }
++            }
++        )
++    }
++
+     pub fn composite(&mut self, other: &Image, pos: Coordinate, crop: Rect, color: [u8; 4]) {
+         let other_dat = other.data.as_slice().unwrap();
+         let self_dat = self.data.as_slice_mut().unwrap();
+diff --git a/crates/dmm-tools/src/render_passes/mod.rs b/crates/dmm-tools/src/render_passes/mod.rs
+index b49c563..45e9ea6 100644
+--- a/crates/dmm-tools/src/render_passes/mod.rs
++++ b/crates/dmm-tools/src/render_passes/mod.rs
+@@ -116,6 +116,7 @@ pub const RENDER_PASSES: &[RenderPassInfo] = &[
+     pass!(IconSmoothing, "icon-smoothing", "Emulate the icon smoothing subsystem (Rohesie, 2020).", true),
+     pass!(SmartCables, "smart-cables", "Handle smart cable layout.", true),
+     pass!(WiresAndPipes, "only-wires-and-pipes", "Renders only power cables and atmospheric pipes.", false),
++    pass!(NanoMaps, "nanomaps", "Renders only turfs, windows, and grilles - used for NanoMaps.", false),
+ ];
+ 
+ pub fn configure(renderer_config: &dm::config::MapRenderer, include: &str, exclude: &str) -> Vec<Box<dyn RenderPass>> {
+@@ -184,6 +185,24 @@ impl RenderPass for HideSpace {
+     }
+ }
+ 
++#[derive(Default)]
++pub struct NanoMaps;
++impl RenderPass for NanoMaps {
++    fn path_filter(&self, path: &str) -> bool {
++        if ispath(path, "/obj/") {
++            if !(ispath(path, "/obj/effect/spawner/window") || ispath(path, "/obj/structure/lattice")) {
++                return false
++            }
++        }
++
++        if ispath(path, "/mob/") {
++            return false
++        }
++
++        return true;
++    }
++}
++
+ #[derive(Default)]
+ pub struct HideAreas;
+ impl RenderPass for HideAreas {
+-- 
+2.52.0.windows.1
+

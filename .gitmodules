@@ -1,0 +1,3 @@
+[submodule "SpacemanDMM-Raw"]
+	path = SpacemanDMM-Raw
+	url = https://github.com/Spacemaniac/SpacemanDMM.git

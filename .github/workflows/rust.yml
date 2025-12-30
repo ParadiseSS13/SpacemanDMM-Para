@@ -1,0 +1,76 @@
+name: SpacemanDMM
+on:
+  push:
+    branches:
+    - master
+  pull_request:
+    branches:
+    - master
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v2
+        with:
+          submodules: recursive
+      - name: "Apply Paradise Patches"
+        run: |
+          git config --global user.email "action@github.com"
+          git config --global user.name "CI User"
+          ./apply_patches.sh
+        shell: bash
+      - name: Check (all features)
+        uses: actions-rs/cargo@v1
+        with:
+          toolchain: stable
+          command: check
+          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86_64-pc-windows-msvc
+      - name: Build (release)
+        uses: actions-rs/cargo@v1
+        with:
+          toolchain: stable
+          command: build
+          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86_64-pc-windows-msvc --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dmm-tools-para.exe
+          path: SpacemanDMM-Para/target/x86_64-pc-windows-msvc/release/dmm-tools.exe
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+        with:
+          submodules: recursive
+      - name: "Apply Paradise Patches"
+        run: |
+          git config --global user.email "action@github.com"
+          git config --global user.name "CI User"
+          ./apply_patches.sh
+      - name: Check (all features)
+        uses: actions-rs/cargo@v1
+        with:
+          toolchain: stable
+          command: check
+          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86_64-unknown-linux-gnu
+      - name: Build (Debug) (all features)
+        uses: actions-rs/cargo@v1
+        with:
+          toolchain: stable
+          command: build
+          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86_64-unknown-linux-gnu
+      - name: Run tests (all features)
+        uses: actions-rs/cargo@v1
+        with:
+          toolchain: stable
+          command: test
+          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86_64-unknown-linux-gnu
+      - name: Build (release)
+        uses: actions-rs/cargo@v1
+        with:
+          toolchain: stable
+          command: build
+          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86-unknown-linux-gnu --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dmm-tools-para
+          path: SpacemanDMM-Para/target/x86_64-unknown-linux-gnu/release/dmm-tools
