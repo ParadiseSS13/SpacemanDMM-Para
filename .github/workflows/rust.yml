@@ -69,7 +69,7 @@ jobs:
         with:
           toolchain: stable
           command: build
-          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86-unknown-linux-gnu --release
+          args: --manifest-path SpacemanDMM-Para/Cargo.toml --target x86_64-unknown-linux-gnu --release
       - uses: actions/upload-artifact@v4
         with:
           name: dmm-tools-para
